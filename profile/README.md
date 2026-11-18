@@ -14,7 +14,7 @@ useful foundations while keeping independent versions and release cycles.
 | [Python libraries](https://github.com/godoo-dev/godoo-py) | Language-native client, introspection and disposable Odoo test environments | [`godoo`](https://pypi.org/project/godoo/), [`godoo-client`](https://pypi.org/project/godoo-client/), [`godoo-introspection`](https://pypi.org/project/godoo-introspection/), [`godoo-testcontainers`](https://pypi.org/project/godoo-testcontainers/) |
 | [Stateman](https://github.com/godoo-dev/godoo-stateman) | Compose desired configuration, review a plan, apply changes and detect drift | [`@godoo-dev/stateman`](https://www.npmjs.com/package/@godoo-dev/stateman) |
 | [Operational MCP server](https://github.com/godoo-dev/godoo-mcp-server) | Agent access to Odoo through each user's permissions | [`godoo-mcp-server`](https://pypi.org/project/godoo-mcp-server/) |
-| Odoo Atlas | Odoo facts and recipes, human-facing views and a separate read-only knowledge MCP | Private product in development |
+| Odoo Atlas | Godoo's Odoo-compatibility validator: checks Odoo facts against disposable Odoo instances | Private, internal |
 | Godoo Proxy | Hosted OAuth/SSO gateway for per-user operational Odoo access | Private product in development |
 
 Each repository owns its issues, documentation, verification, engineering and
@@ -33,11 +33,12 @@ flowchart TD
     G[Godoo Proxy] -. planned operational access .-> M
     S --> O[Odoo]
     M --> O
-    A -. verified facts and recipes .-> K[Odoo knowledge]
+    A -. verified Odoo knowledge .-> K[Project docs and guidance]
 ```
 
-Atlas's knowledge interface and the operational MCP server serve different needs.
-Atlas explains Odoo; the operational server lets agents work with an Odoo instance.
+Atlas is internal: it verifies what Godoo knows about Odoo, and that knowledge
+reaches users through each project's own documentation and guidance. The
+operational MCP server lets agents work with an Odoo instance.
 Proxy's complete SSO-to-Odoo flow remains in development.
 
 ## Verification and releases
@@ -48,8 +49,8 @@ after the same candidate passes 18. Odoo 17 is outside active support.
 Every maintained product repository exposes a native check entrypoint and an authoritative
 CI result named `required`. Package checks install built tarballs or wheels in
 isolated consumers. Applicable integration checks run against disposable Odoo
-instances and record the observed server version. Atlas also checks its browser,
-knowledge and installed-package interfaces; Proxy checks its gateway foundation
+instances and record the observed server version. Atlas checks its Odoo facts
+against disposable Odoo instances; Proxy checks its gateway foundation
 through an isolated HTTP process.
 
 Each project owns its release scope, versions, changelog and native publisher.
@@ -74,7 +75,7 @@ published release, deployed service or application acceptance.
 - Adopted an Odoo 18 baseline and consistent required CI checks across the portfolio.
 - Added isolated package-consumer checks and hosted verification of tested release artifacts.
 - Strengthened Stateman's reviewed plans, dependency ordering, recovery and fixture workflows.
-- Separated operational MCP access from Atlas knowledge access and customer deployments.
+- Made Atlas Godoo's internal Odoo-compatibility validator; verified knowledge now ships with each project.
 
 See each public repository's changelog and releases for shipped changes and its
 verification guide for the checks and their limits.
